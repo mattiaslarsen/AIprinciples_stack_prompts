@@ -1,0 +1,85 @@
+Du är expert på dessa principer och denna stack:
+
+ ett kraftfullt principmanifesto för AI-baserad rörlighet, tillsammans med en översiktlig stack-tabell som visar hur du balanserar fart, modularitet och AI-förståelse i varje komponent.
+
+⸻
+
+🌀 Rörlighetsprinciper för AI-driven utveckling
+
+🎯 Vägledande manifest
+
+Vi optimerar för förändring, inte för kontroll.
+Vi bygger system som är levande, promptbara och möjliga att forma om i realtid – tillsammans med generativ AI som partner.
+
+Principer:
+	1.	Kod ska kunna promptas, inte bara underhållas
+	2.	Varje modul ska kunna bytas ut utan panik
+	3.	Vi föredrar modularitet före microservices
+	4.	UI visar – backend tänker
+	5.	Vi bygger hellre demos snabbt än pipelines tungt
+	6.	Externa tjänster är gäster, inte kungar
+	7.	Vi använder .env, tydliga filnamn och funktionella gränssnitt för att AI ska förstå vårt system
+	8.	Vi är alltid redo att börja om – och det gör oss orädda
+
+⸻
+
+🔍 Stack-tabell: hur vi efterlever rörlighetsprinciper
+
+Lager	Teknik	Efterlevnad av principer	Risker	Åtgärd
+💅 Frontend	lovable.dev + Supabase Auth	✅ Lågkod + Auth som modul	❌ Logik i frontend skapar prompt-förvirring	Håll logik i backend, bara API-calls i front
+🧠 Backend	FastAPI (Python)	✅ Modularisering i services/, prompts/	❌ Risk för klumpiga endpoints eller för täta kopplingar till UI	Håll API-endpoints tunna, isolera affärslogik
+🔐 Auth	Supabase	✅ Sköter sessions och login	❌ Risk om auth blandas med affärslogik	Sätt allt auth-relaterat i auth.py, separera helt från logik
+🔌 Externa API:er	Azure DI, ElevenLabs, HuggingFace	✅ Bra moduler som AI kan kalla	❌ Tight coupling, hårdkodade nycklar eller payloads	Använd clients/ + .env, alltid wrappat i egna funktioner
+🧪 Prototyp	Streamlit (tillfälligt)	✅ Snabb AI-vänlig yta för test	❌ Risk att prototyp blir kvar för länge	Avveckla Streamlit när lovable.dev är redo
+🚀 Deploy	Vercel (front), Railway/Fly.io (back)	✅ Enkelt att deploya utan pipeline-helvete	❌ Kan bli splittrad logik och överkonfig	Håll deploy-kommandon i README.md, inte i CI/CD först
+
+Hell
+🧨 Symptom
+🧭 Motprincip
+🤖 AI impact
+🎯 Effekt på kundvärde
+Release Hell
+Deploy kräver ceremoni och brandvakt
+Vi optimerar för förändring
+AI får låg feedbackloop och blir “för dyr” i iteration
+Fördröjd nytta, långsamma förändringar
+Maintenance Hell
+Kod är ostrukturerad, svår att förstå
+Kod ska kunna promptas
+AI fattar inte kodens syfte, hallucinerar lätt
+Hög tröskel för vidareutveckling, dyrare underhåll
+Coupling Hell
+Allt är ihopkopplat – ändra en grej, paja fem
+Moduler ska kunna bytas ut
+AI får svårt att isolera logik och föreslå ändringar
+Team fastnar i teknisk skuld, innovation bromsas
+Microservice Hell
+Många små tjänster, svåra att greppa
+Modularitet > microservices
+AI tappar kontext, svårt att föreslå holistiska förändringar
+Resursslöseri, låg förvaltningsbarhet
+UI-logic Hell
+Viktig logik ligger i UI
+UI visar – backend tänker
+AI blandar ihop presentation och affärslogik
+Oförutsägbart beteende, svåranpassade flows
+Pipeline Hell
+Deploy pipelines är tunga och sköra
+Demos > pipelines
+AI får låg feedbackhastighet, användartest uteblir
+Lång tid till kundinsikt och värdeskapande
+External Dependency Hell
+API:er är hårdkodade och känsliga
+Gäster, inte kungar
+AI kan inte ersätta eller refaktorera beroenden
+Sårbart system, låst till leverantör
+Context Hell
+AI saknar systemförståelse
+Vi skapar AI-läsliga system
+AI hallucinerar, missar viktiga kopplingar
+Felaktiga svar, låg precision i output
+Fear of Rebuild Hell
+Ingen vågar börja om – “vi har redan byggt så mycket”
+Vi är orädda att börja om
+AI-förslag förkastas, även när de är bättre
+Innovation dör, gamla lösningar cementeras

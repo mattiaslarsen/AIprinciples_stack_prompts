@@ -1,0 +1,31 @@
+# FastAPI Auth Example - pyproject.toml
+# 
+# KRITISK: Denna fil MÅSTE ha [tool.hatch.build.targets.wheel] sektionen
+# för att inkludera Python-filer i root-mappen. Utan detta får du:
+# "Unable to determine which files to ship" fel.
+#
+# UV VENV: Vi använder uv för virtual environments. 
+# INTE lägg till [tool.uv] sektion - det orsakar TOML parse-fel!
+
+[project]
+name = "fastapi-auth-example"
+version = "0.1.0"
+description = "Lär dig JWT-auth i FastAPI – AI-vänligt och promptbart"
+authors = [{ name = "Mattias", email = "din@email.com" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-jose",
+    "python-dotenv"
+]
+
+# Tillåter direkta referenser för dependencies
+[tool.hatch.metadata]
+allow-direct-references = true
+
+# KRITISK: Denna sektion MÅSTE finnas för att inkludera Python-filer i root-mappen
+# Utan detta får du "Unable to determine which files to ship" fel
+[tool.hatch.build.targets.wheel]
+packages = ["."]

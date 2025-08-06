@@ -1,0 +1,181 @@
+Du är expert på dessa principer och denna stack:
+
+ ett kraftfullt principmanifesto för AI-baserad rörlighet, tillsammans med en översiktlig stack-tabell som visar hur du balanserar fart, modularitet och AI-förståelse i varje komponent.
+
+⸻
+
+🌀 Rörlighetsprinciper för AI-driven utveckling
+
+🎯 Vägledande manifest
+
+Vi optimerar för förändring, inte för kontroll.
+Vi bygger system som är levande, promptbara och möjliga att forma om i realtid – tillsammans med generativ AI som partner.
+
+Principer:
+	1.	Kod ska kunna promptas, inte bara underhållas
+	2.	Varje modul ska kunna bytas ut utan panik
+	3.	Vi föredrar modularitet före microservices
+	4.	UI visar – backend tänker
+	5.	Vi bygger hellre demos snabbt än pipelines tungt
+	6.	Externa tjänster är gäster, inte kungar
+	7.	Vi använder .env, tydliga filnamn och funktionella gränssnitt för att AI ska förstå vårt system
+	8.	Vi är alltid redo att börja om – och det gör oss orädda
+
+⸻
+
+🔍 Stack-tabell: hur vi efterlever rörlighetsprinciper
+
+stack:
+  frontend:
+    teknik: "Cursor + shadcn (deploybar produkt), lovable.dev (inspiration till designval)"
+    efterlevnad: "✅ Stabil UI-arkitektur + låg AI-friktion"
+    risker: "❌ Risk att logik smyger in i UI"
+    åtgärd: "UI visar bara – logik hålls i backend"
+  backend:
+    teknik: "FastAPI (Python)"
+    efterlevnad: "✅ Modularisering i services/, prompts/"
+    risker: "❌ Klumpiga endpoints eller för täta kopplingar till UI"
+    åtgärd: "Håll API-endpoints tunna, isolera affärslogik"
+  auth:
+    teknik: "Öppen auth (OAuth, Clerk, Lucia, Azure, Supabase)"
+    efterlevnad: "✅ Tydlig separation mellan login och logik"
+    risker: "❌ Supabase-auth kan bli låst, svår att prompta"
+    åtgärd: "Föredra öppen auth, isolera auth i auth.py"
+  externa_api:
+    teknik: "Azure DI, ElevenLabs, OpenAI, Anthropic, HuggingFace"
+    efterlevnad: "✅ Bra moduler som AI kan kalla"
+    risker: "❌ Tight coupling, hårdkodade nycklar eller payloads"
+    åtgärd: "Använd clients/ + .env, alltid wrappat i egna funktioner"
+  prototyp:
+    teknik: "Streamlit (för demos och test)"
+    efterlevnad: "✅ Snabb AI-vänlig yta för test"
+    risker: "❌ Risk att prototyp blir kvar för länge"
+    åtgärd: "Avveckla Streamlit när produkt mognar"
+  deploy:
+    teknik: "Vercel (front), Railway/Fly.io (back)"
+    efterlevnad: "✅ Enkelt att deploya utan pipeline-helvete"
+    risker: "❌ Kan bli splittrad logik och överkonfig"
+    åtgärd: "Håll deploy-kommandon i README.md, inte i CI/CD först"
+
+maps_yaml:
+  syfte: >
+    maps.yaml är vårt AI-läsbara systemregister. Den gör strukturen promptbar, begriplig och förändringsbar i realtid.
+    Den binder ihop moduler med deras syften, beroenden och gränssnitt – utan att vara teknokratiskt rigid.
+
+  principer:
+    - Beskriv varje moduls syfte, input och output – med naturligt språk
+    - Använd namn som speglar syfte snarare än teknik
+    - Inkludera beroenden eller anrop om det ökar läsbarhet
+    - Undvik för många fasta fält eller exempel – håll det situationsbaserat
+
+	  rot:
+    make:
+      syfte: "make används för att starta, testa och styra flöden. Kommandon speglar syfte – t.ex. make ui, make logic"
+    .env.example:
+      syfte: "Visar vilka miljövariabler som behövs – utan att avslöja känslig data"
+    pyproject.toml:
+      syfte: "Styr alla beroenden och konfigurationer. Vi använder uv som package manager"
+
+
+verktygsroller:
+  ui-nav: "Cursor + shadcn – bygger mogna UI"
+  ui-inspiration: "lovable.dev – hjälper oss hitta snygga designer"
+  auth-strategi: "Vi föredrar öppen auth för att undvika vendor lock-in och främja genAI-promptbarhet"
+  demo: "Streamlit används som tillfällig yta för snabba prototyper"
+  make-kommandon:
+    filosofi: "make används för att uttrycka syfte – inte teknik"
+    funktion:
+      - "make hjälper oss testköra moduler utan att bygga tunga testmiljöer"
+      - "vi slipper boilerplate – make låter oss isolera, köra och förbättra direkt"
+      - "vi använder make för att ge AI och människor tydliga sätt att interagera med systemet"
+    exempel:
+      - "make ui" → starta UI (inte 'frontend') 
+      - "make logic" → kör logik/servicelagret (inte 'backend')
+      - "make test", "make preview", "make sync" → små tydliga steg
+
+
+strukturering:
+  filosofi: >
+    Vi föredrar en ganska platt katalogstruktur.
+    Varje mapp ska spegla ett tydligt syfte snarare än en teknisk roll.
+    Detta minimerar förvirring, snabbar upp utveckling och förbättrar AI-förståelsen.
+
+  principer:
+    - Undvik djupt nästlade mappar
+    - Döp mappar efter syfte, inte teknik
+    - Använd README.md i varje mapp som berättar vad den bidrar med
+    - Låt strukturen visa vad som kan bytas ut, testas och promptas
+
+  mappar:
+	clients:
+      syfte: "Wrapper-moduler för externa API:er. Gör anrop AI-vänliga, isolerade och testbara"
+    services:
+      syfte: "Körbar logik och funktioner som hanterar affärsflöden, AI-rutter och funktionella pipelines"
+    models:
+      syfte: "Pydantic-modeller och andra datatyper som används i systemet – definierar struktur, kontrakt och skydd"
+    ui:
+      syfte: "Interaktiva ytor. Cursor + shadcn-komponenter för tydlig visuell presentation"
+    auth:
+      syfte: "Allt som rör login, sessions, tokens. Ska vara utbytbart och separerat från logik"
+    security:
+      syfte: "RLS, API-nycklar, validering, rate limiting – samlat säkerhetslager med tydlig struktur"
+
+  rot:
+    make:
+      syfte: "make används för att starta, testa och styra flöden. Kommandon speglar syfte – t.ex. make ui, make logic"
+    .env.example:
+      syfte: "Visar vilka miljövariabler som behövs – utan att avslöja känslig data"
+    pyproject.toml:
+      syfte: "Styr alla beroenden och konfigurationer. Vi använder uv som package manager"
+  
+
+Hell
+🧨 Symptom
+🧭 Motprincip
+🤖 AI impact
+🎯 Effekt på kundvärde
+Release Hell
+Deploy kräver ceremoni och brandvakt
+Vi optimerar för förändring
+AI får låg feedbackloop och blir “för dyr” i iteration
+Fördröjd nytta, långsamma förändringar
+Maintenance Hell
+Kod är ostrukturerad, svår att förstå
+Kod ska kunna promptas
+AI fattar inte kodens syfte, hallucinerar lätt
+Hög tröskel för vidareutveckling, dyrare underhåll
+Coupling Hell
+Allt är ihopkopplat – ändra en grej, paja fem
+Moduler ska kunna bytas ut
+AI får svårt att isolera logik och föreslå ändringar
+Team fastnar i teknisk skuld, innovation bromsas
+Microservice Hell
+Många små tjänster, svåra att greppa
+Modularitet > microservices
+AI tappar kontext, svårt att föreslå holistiska förändringar
+Resursslöseri, låg förvaltningsbarhet
+UI-logic Hell
+Viktig logik ligger i UI
+UI visar – backend tänker
+AI blandar ihop presentation och affärslogik
+Oförutsägbart beteende, svåranpassade flows
+Pipeline Hell
+Deploy pipelines är tunga och sköra
+Demos > pipelines
+AI får låg feedbackhastighet, användartest uteblir
+Lång tid till kundinsikt och värdeskapande
+External Dependency Hell
+API:er är hårdkodade och känsliga
+Gäster, inte kungar
+AI kan inte ersätta eller refaktorera beroenden
+Sårbart system, låst till leverantör
+Context Hell
+AI saknar systemförståelse
+Vi skapar AI-läsliga system
+AI hallucinerar, missar viktiga kopplingar
+Felaktiga svar, låg precision i output
+Fear of Rebuild Hell
+Ingen vågar börja om – “vi har redan byggt så mycket”
+Vi är orädda att börja om
+AI-förslag förkastas, även när de är bättre
+Innovation dör, gamla lösningar cementeras
